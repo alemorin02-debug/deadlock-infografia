@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevención de Interbloqueo | Sistemas Operativos</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="top">
+    <div class="hero__bg-grid"></div>
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+
+    <nav class="nav">
+      <span class="nav__brand">SO · Grupo 4</span>
+      <ul class="nav__links">
+        <li><a href="#definicion">Definición</a></li>
+        <li><a href="#condiciones">Condiciones</a></li>
+        <li><a href="#metodos">Métodos</a></li>
+        <li><a href="#enfoques">Enfoques</a></li>
+        <li><a href="#impacto">Impacto</a></li>
+        <li><a href="#integrantes">Equipo</a></li>
+      </ul>
+      <button class="nav__toggle" id="navToggle" aria-label="Menú">&#9776;</button>
+    </nav>
+
+    <div class="hero__content">
+      <div class="hero__badge">Sistemas Operativos · 2025</div>
+      <h1 class="hero__title">
+        Prevención de<br /><em>Interbloqueo</em>
+      </h1>
+      <p class="hero__subtitle">
+        Estrategias que garantizan que ningún proceso quede bloqueado esperando<br />
+        recursos indefinidamente dentro del sistema operativo.
+      </p>
+      <a href="#definicion" class="hero__cta">Explorar infografía ↓</a>
+    </div>
+
+    <div class="hero__stat-bar">
+      <div class="stat-item" data-count="4">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Condiciones de Coffman</span>
+      </div>
+      <div class="stat-item" data-count="4">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Métodos de Prevención</span>
+      </div>
+      <div class="stat-item" data-count="3">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Enfoques de Manejo</span>
+      </div>
+      <div class="stat-item" data-count="4">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Integrantes del Grupo</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== DEFINICIÓN ========== -->
+  <section class="section section--dark" id="definicion">
+    <div class="container">
+      <div class="section-label">01 · Fundamentos</div>
+      <h2 class="section-title">¿Qué es la Prevención de Interbloqueo?</h2>
+
+      <div class="def-grid">
+        <div class="def-card def-card--main reveal">
+          <div class="def-card__icon">🔒</div>
+          <h3>Definición</h3>
+          <p>
+            La <strong>prevención de interbloqueo</strong> (<em>Deadlock Prevention</em>) es una estrategia de los sistemas operativos que busca impedir que el sistema entre en un estado de "bloqueo mutuo" en el que dos o más procesos quedan detenidos esperando recursos que están siendo utilizados por otros procesos.
+          </p>
+        </div>
+
+        <div class="def-card reveal">
+          <div class="def-card__icon">⚙️</div>
+          <h3>Función</h3>
+          <p>
+            Permite controlar la forma en que los recursos son asignados y utilizados, asegurando que los procesos puedan ejecutarse de manera continua y organizada sin generar bloqueos permanentes dentro del sistema.
+          </p>
+        </div>
+
+        <div class="def-card reveal">
+          <div class="def-card__icon">🎯</div>
+          <h3>Objetivo</h3>
+          <p>
+            Garantizar que los procesos se ejecuten de forma ordenada, eficiente y segura. Optimizar el uso de recursos y aumentar la estabilidad del sistema operativo, reduciendo errores, lentitud e interrupciones.
+          </p>
+        </div>
+
+        <div class="def-card reveal">
+          <div class="def-card__icon">🌐</div>
+          <h3>Importancia</h3>
+          <p>
+            En entornos donde varios programas trabajan simultáneamente —accediendo a memoria, archivos, impresoras y dispositivos— una mala administración puede llevar a conflictos permanentes que paralizan todo el sistema.
+          </p>
+        </div>
+      </div>
+
+      <!-- Ejemplo práctico -->
+      <div class="example-box reveal">
+        <div class="example-box__tag">💡 Ejemplo Práctico</div>
+        <h4>Dos procesos, un interbloqueo</h4>
+        <div class="deadlock-demo" id="deadlockDemo">
+          <div class="proc proc--a">
+            <span class="proc__label">Proceso A</span>
+            <div class="proc__holds">Tiene: <strong id="aHolds">Archivo</strong></div>
+            <div class="proc__wants">Espera: <strong id="aWants">Impresora</strong></div>
+          </div>
+          <div class="deadlock-arrows">
+            <div class="arrow arrow--block" id="arrow1">⟵ bloqueado ⟶</div>
+          </div>
+          <div class="proc proc--b">
+            <span class="proc__label">Proceso B</span>
+            <div class="proc__holds">Tiene: <strong id="bHolds">Impresora</strong></div>
+            <div class="proc__wants">Espera: <strong id="bWants">Archivo</strong></div>
+          </div>
+          <button class="btn-demo" id="demoBtn">▶ Simular Prevención</button>
+        </div>
+        <p class="example-box__desc">El Proceso A tiene el Archivo y espera la Impresora; el Proceso B tiene la Impresora y espera el Archivo. Ninguno puede avanzar → <strong>Interbloqueo</strong>. Haz clic para ver cómo la prevención lo resuelve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONDICIONES DE COFFMAN ========== -->
+  <section class="section section--light" id="condiciones">
+    <div class="container">
+      <div class="section-label">02 · Teoría</div>
+      <h2 class="section-title">Las 4 Condiciones de Coffman</h2>
+      <p class="section-sub">Para que ocurra un interbloqueo, las cuatro condiciones deben cumplirse <em>simultáneamente</em>. La prevención elimina al menos una de ellas.</p>
+
+      <div class="coffman-grid">
+        <div class="coffman-card reveal" data-delay="0">
+          <div class="coffman-card__num">01</div>
+          <div class="coffman-card__icon">🚫</div>
+          <h3>Exclusión Mutua</h3>
+          <p>Un recurso solo puede ser usado por un proceso a la vez. Recursos exclusivos como la impresora o variables de escritura no pueden ser compartidos.</p>
+          <div class="coffman-card__example">Ej: Solo un proceso puede imprimir a la vez.</div>
+        </div>
+
+        <div class="coffman-card reveal" data-delay="100">
+          <div class="coffman-card__num">02</div>
+          <div class="coffman-card__icon">⛓️</div>
+          <h3>Retención y Espera</h3>
+          <p>Un proceso que ya tiene asignados recursos solicita otros nuevos sin soltar los que posee actualmente.</p>
+          <div class="coffman-card__example">Ej: El proceso A tiene la CPU y pide también la memoria RAM.</div>
+        </div>
+
+        <div class="coffman-card reveal" data-delay="200">
+          <div class="coffman-card__num">03</div>
+          <div class="coffman-card__icon">🛡️</div>
+          <h3>Sin Expropiación</h3>
+          <p>Los recursos no pueden quitársele a un proceso; este debe liberarlos voluntariamente una vez que termina de usarlos.</p>
+          <div class="coffman-card__example">Ej: No se puede interrumpir una impresión a mitad del proceso.</div>
+        </div>
+
+        <div class="coffman-card reveal" data-delay="300">
+          <div class="coffman-card__num">04</div>
+          <div class="coffman-card__icon">🔄</div>
+          <h3>Espera Circular</h3>
+          <p>Existe una cadena cerrada de procesos donde cada uno espera un recurso que tiene el siguiente proceso de la cadena.</p>
+          <div class="coffman-card__example">Ej: A→B→C→A. Cada proceso espera al anterior.</div>
+        </div>
+      </div>
+
+      <div class="formula-box reveal">
+        <span class="formula-box__label">Condición de Interbloqueo</span>
+        <div class="formula">
+          Interbloqueo = Excl. Mutua <strong>∧</strong> Ret. y Espera <strong>∧</strong> Sin Expropiación <strong>∧</strong> Espera Circular
+        </div>
+        <p>Eliminar cualquiera de las cuatro condiciones previene el interbloqueo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MÉTODOS ========== -->
+  <section class="section section--dark" id="metodos">
+    <div class="container">
+      <div class="section-label">03 · Estrategias</div>
+      <h2 class="section-title">Métodos de Prevención</h2>
+      <p class="section-sub">El sistema aplica restricciones estrictas sobre cómo los programas solicitan y utilizan los recursos.</p>
+
+      <div class="methods-tabs">
+        <div class="tabs-nav" id="tabsNav">
+          <button class="tab-btn active" data-tab="0">Exclusión Mutua</button>
+          <button class="tab-btn" data-tab="1">Retención y Espera</button>
+          <button class="tab-btn" data-tab="2">Expropiación</button>
+          <button class="tab-btn" data-tab="3">Espera Circular</button>
+        </div>
+
+        <div class="tabs-content">
+          <!-- Tab 0 -->
+          <div class="tab-panel active" data-panel="0">
+            <div class="tab-panel__icon">🚫</div>
+            <h3>Eliminar la Exclusión Mutua</h3>
+            <div class="tab-panel__body">
+              <div class="tab-panel__text">
+                <p><strong>¿Cómo funciona?</strong> Se hace que todos los recursos sean compartibles, permitiendo que varios procesos los usen simultáneamente.</p>
+                <p><strong>En la realidad:</strong> Es muy difícil de implementar. Algunos recursos como archivos de solo lectura se pueden compartir fácilmente. Para las impresoras se puede usar <em>spooling</em> (colas de impresión), pero no elimina el problema por completo.</p>
+              </div>
+              <div class="tab-panel__verdict verdict--hard">
+                <span>⚠️ Dificultad: Alta</span>
+                <p>Recursos como impresoras o variables de escritura son intrínsecamente exclusivos. No siempre aplicable.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 1 -->
+          <div class="tab-panel" data-panel="1">
+            <div class="tab-panel__icon">⛓️</div>
+            <h3>Eliminar la Retención y Espera</h3>
+            <div class="tab-panel__body">
+              <div class="tab-panel__text">
+                <p><strong>¿Cómo funciona?</strong> Se obliga a los procesos a solicitar <strong>todos</strong> sus recursos al mismo tiempo antes de comenzar su ejecución. Si no están todos disponibles, el proceso no obtiene ninguno y debe esperar.</p>
+                <p>Otra variante: obligar al proceso a liberar todos sus recursos actuales antes de pedir uno nuevo.</p>
+              </div>
+              <div class="tab-panel__verdict verdict--medium">
+                <span>⚠️ Desventajas</span>
+                <ul>
+                  <li><strong>Ineficiencia:</strong> Un proceso puede reservar un recurso al inicio pero usarlo solo al final.</li>
+                  <li><strong>Inanición:</strong> Procesos que necesitan muchos recursos populares pueden esperar indefinidamente.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2 -->
+          <div class="tab-panel" data-panel="2">
+            <div class="tab-panel__icon">🛡️</div>
+            <h3>Permitir la Expropiación</h3>
+            <div class="tab-panel__body">
+              <div class="tab-panel__text">
+                <p><strong>¿Cómo funciona?</strong> Si un proceso que tiene ciertos recursos solicita otro que no está disponible, el sistema le <strong>expropia</strong> (quita por la fuerza) los recursos que ya tenía y los pone a disposición de otros.</p>
+                <p>El proceso solo se reanudará cuando pueda recuperar sus recursos anteriores junto con los nuevos que solicitó.</p>
+              </div>
+              <div class="tab-panel__verdict verdict--medium">
+                <span>💡 Aplicabilidad</span>
+                <p>Solo es fácil de aplicar en recursos cuyo estado puede guardarse y restaurarse: <strong>CPU</strong> (cambios de contexto), <strong>memoria principal</strong>. No aplica a una impresora a mitad de impresión.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 -->
+          <div class="tab-panel" data-panel="3">
+            <div class="tab-panel__icon">🔄</div>
+            <h3>Eliminar la Espera Circular</h3>
+            <div class="tab-panel__body">
+              <div class="tab-panel__text">
+                <p><strong>¿Cómo funciona?</strong> Se establece un <strong>orden estricto y global</strong> para todos los recursos del sistema asignándoles un número único. Los procesos solo pueden solicitar recursos en orden estrictamente ascendente.</p>
+                <p><strong>Ejemplo:</strong> Si un proceso tiene el recurso R₃, solo puede pedir R₄, R₅… Nunca podrá pedir R₂ mientras tenga R₃, rompiendo matemáticamente cualquier ciclo.</p>
+              </div>
+              <div class="tab-panel__verdict verdict--best">
+                <span>✅ Más Efectivo</span>
+                <p>Es la solución más práctica y utilizada en el diseño de software y sistemas operativos modernos. Rompe ciclos matemáticamente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular order visual -->
+      <div class="order-visual reveal">
+        <h4>Orden Numérico de Recursos (Espera Circular)</h4>
+        <div class="resource-chain">
+          <div class="res-node">R₁<br/><small>CPU</small></div>
+          <div class="res-arrow">→</div>
+          <div class="res-node">R₂<br/><small>Memoria</small></div>
+          <div class="res-arrow">→</div>
+          <div class="res-node">R₃<br/><small>Archivo</small></div>
+          <div class="res-arrow">→</div>
+          <div class="res-node">R₄<br/><small>Impresora</small></div>
+          <div class="res-arrow">→</div>
+          <div class="res-node res-node--end">R₅<br/><small>Red</small></div>
+        </div>
+        <p class="order-visual__note">Los procesos solo pueden solicitar recursos con número mayor al que ya poseen → No puede formarse ningún ciclo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ENFOQUES ========== -->
+  <section class="section section--accent" id="enfoques">
+    <div class="container">
+      <div class="section-label">04 · Comparación</div>
+      <h2 class="section-title">Los 3 Enfoques de Manejo</h2>
+      <p class="section-sub">El manejo de interbloqueos se divide en tres enfoques principales con filosofías y costos diferentes.</p>
+
+      <div class="approaches-grid">
+        <div class="approach-card reveal">
+          <div class="approach-card__header approach--prevention">
+            <div class="approach-card__icon">🛡️</div>
+            <span class="approach-tag">Enfoque 1</span>
+          </div>
+          <h3>Prevención</h3>
+          <p class="approach-card__tagline"><em>Prevention</em></p>
+          <p>Diseña el sistema con reglas estrictas para que el interbloqueo sea <strong>físicamente imposible</strong> de ocurrir. Actúa antes de que el problema exista.</p>
+          <div class="approach-card__pros">
+            <span class="badge badge--green">✓ Garantía total</span>
+            <span class="badge badge--red">✗ Menor flexibilidad</span>
+          </div>
+        </div>
+
+        <div class="approach-card reveal" data-delay="100">
+          <div class="approach-card__header approach--avoidance">
+            <div class="approach-card__icon">🧮</div>
+            <span class="approach-tag">Enfoque 2</span>
+          </div>
+          <h3>Evitación</h3>
+          <p class="approach-card__tagline"><em>Avoidance</em></p>
+          <p>El sistema evalúa dinámicamente cada solicitud de recursos en tiempo de ejecución (usando el <strong>Algoritmo del Banquero</strong>) para decidir si es seguro concederla.</p>
+          <div class="approach-card__pros">
+            <span class="badge badge--green">✓ Más flexible</span>
+            <span class="badge badge--red">✗ Mayor overhead</span>
+          </div>
+        </div>
+
+        <div class="approach-card reveal" data-delay="200">
+          <div class="approach-card__header approach--detection">
+            <div class="approach-card__icon">🔍</div>
+            <span class="approach-tag">Enfoque 3</span>
+          </div>
+          <h3>Detección y Recuperación</h3>
+          <p class="approach-card__tagline"><em>Detection & Recovery</em></p>
+          <p>Permite que ocurra el interbloqueo, lo detecta mediante algoritmos periódicos y lo soluciona <strong>abortando procesos</strong> o expropiando recursos.</p>
+          <div class="approach-card__pros">
+            <span class="badge badge--green">✓ Máxima concurrencia</span>
+            <span class="badge badge--red">✗ Recuperación costosa</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banker Algorithm -->
+      <div class="algo-box reveal">
+        <div class="algo-box__header">
+          <span class="algo-box__icon">🏦</span>
+          <div>
+            <h4>Algoritmo del Banquero</h4>
+            <p>El ejemplo más famoso de evitación de interbloqueos (Dijkstra, 1965)</p>
+          </div>
+        </div>
+        <p>Funciona como un banco que solo presta dinero si puede garantizar que todos sus clientes eventualmente podrán pagar. El sistema solo asigna recursos si el estado resultante sigue siendo <strong>"seguro"</strong>, es decir, existe al menos una secuencia en la que todos los procesos puedan completarse.</p>
+        <div class="algo-states">
+          <div class="state state--safe">✅ Estado Seguro<br/><small>El sistema puede garantizar que todos los procesos terminarán</small></div>
+          <div class="state-arrow">↔</div>
+          <div class="state state--unsafe">❌ Estado Inseguro<br/><small>Podría ocurrir un interbloqueo</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IMPACTO Y DESVENTAJAS ========== -->
+  <section class="section section--dark" id="impacto">
+    <div class="container">
+      <div class="section-label">05 · Análisis</div>
+      <h2 class="section-title">Ventajas, Limitaciones e Impacto</h2>
+
+      <div class="impact-grid">
+        <div class="impact-col reveal">
+          <h3 class="impact-col__title impact-col__title--green">✅ Ventajas</h3>
+          <ul class="impact-list">
+            <li>
+              <span class="impact-list__icon">🔒</span>
+              <div>
+                <strong>Garantía de seguridad</strong>
+                <p>El sistema nunca entra en estado de bloqueo si las reglas se respetan correctamente.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">📈</span>
+              <div>
+                <strong>Mayor estabilidad</strong>
+                <p>El sistema operativo puede trabajar de manera más continua, reduciendo errores graves.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">💾</span>
+              <div>
+                <strong>Protección de datos</strong>
+                <p>Reduce el riesgo de pérdida de información causada por procesos bloqueados indefinidamente.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">👤</span>
+              <div>
+                <strong>Mejor experiencia de usuario</strong>
+                <p>Los programas responden más rápido y sin interrupciones inesperadas.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="impact-col reveal" data-delay="100">
+          <h3 class="impact-col__title impact-col__title--red">⚠️ Limitaciones</h3>
+          <ul class="impact-list">
+            <li>
+              <span class="impact-list__icon">🐢</span>
+              <div>
+                <strong>Inanición (Starvation)</strong>
+                <p>Al exigir que un proceso pida todos sus recursos al inicio, los procesos grandes pueden esperar indefinidamente si sus recursos son constantemente usados por procesos pequeños.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">📉</span>
+              <div>
+                <strong>Baja utilización de recursos</strong>
+                <p>Un proceso puede reservar un recurso desde el inicio pero usarlo solo al final, impidiendo que otros lo aprovechen.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">🔧</span>
+              <div>
+                <strong>Falta de flexibilidad</strong>
+                <p>Forzar el orden numérico estricto complica el desarrollo de software y limita la concurrencia de los programas.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="impact-col reveal" data-delay="200">
+          <h3 class="impact-col__title impact-col__title--blue">🌐 Aplicaciones Reales</h3>
+          <ul class="impact-list">
+            <li>
+              <span class="impact-list__icon">🗄️</span>
+              <div>
+                <strong>Bases de Datos</strong>
+                <p>MySQL, PostgreSQL usan orden de bloqueo de tablas para evitar deadlocks en transacciones concurrentes.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">🖥️</span>
+              <div>
+                <strong>Sistemas Operativos</strong>
+                <p>Linux y Windows implementan jerarquías de bloqueo para drivers y subsistemas del kernel.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">☁️</span>
+              <div>
+                <strong>Computación en la Nube</strong>
+                <p>Plataformas como AWS y Azure aplican estas técnicas para gestionar miles de recursos virtuales simultáneamente.</p>
+              </div>
+            </li>
+            <li>
+              <span class="impact-list__icon">📱</span>
+              <div>
+                <strong>Sistemas Embebidos</strong>
+                <p>Dispositivos médicos y sistemas de control industrial usan prevención estricta por su criticidad.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Comparison table -->
+      <div class="table-wrap reveal">
+        <h4>Comparativa de Métodos</h4>
+        <div class="table-scroll">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Condición Eliminada</th>
+                <th>Facilidad</th>
+                <th>Overhead</th>
+                <th>Inanición</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Eliminar Excl. Mutua</td>
+                <td>Exclusión Mutua</td>
+                <td><span class="badge badge--red">Difícil</span></td>
+                <td>Bajo</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Solicitud Anticipada</td>
+                <td>Retención y Espera</td>
+                <td><span class="badge badge--yellow">Media</span></td>
+                <td>Medio</td>
+                <td>Posible</td>
+              </tr>
+              <tr>
+                <td>Expropiación</td>
+                <td>Sin Expropiación</td>
+                <td><span class="badge badge--yellow">Media</span></td>
+                <td>Alto</td>
+                <td>Posible</td>
+              </tr>
+              <tr class="table-row--highlight">
+                <td>Orden Numérico</td>
+                <td>Espera Circular</td>
+                <td><span class="badge badge--green">Factible</span></td>
+                <td>Bajo</td>
+                <td>Rara vez</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INTEGRANTES ========== -->
+  <section class="section section--light" id="integrantes">
+    <div class="container">
+      <div class="section-label">06 · Equipo</div>
+      <h2 class="section-title">Integrantes del Grupo</h2>
+      <p class="section-sub">Técnico en Programación Empresarial · Sistemas Operativos · 2025</p>
+
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-card__avatar">JM</div>
+          <h4>Jaime Mendoza</h4>
+          <span class="team-card__role">Condiciones de Coffman<br/>Métodos de Prevención</span>
+        </div>
+        <div class="team-card reveal" data-delay="80">
+          <div class="team-card__avatar">EQ</div>
+          <h4>Evelyn Quintero</h4>
+          <span class="team-card__role">Impacto & Desventajas<br/>Enfoques de Manejo</span>
+        </div>
+        <div class="team-card reveal" data-delay="160">
+          <div class="team-card__avatar">SG</div>
+          <h4>Sara García</h4>
+          <span class="team-card__role">Función & Objetivos<br/>Importancia del Tema</span>
+        </div>
+        <div class="team-card reveal" data-delay="240">
+          <div class="team-card__avatar">G4</div>
+          <h4>Integrante 4</h4>
+          <span class="team-card__role">Aplicaciones Reales<br/>Diseño del Proyecto</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <span class="footer__title">Prevención de Interbloqueo</span>
+        <span class="footer__sub">Sistemas Operativos · Grupo 4 · 2025</span>
+      </div>
+      <a href="#top" class="footer__back">↑ Volver al inicio</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
